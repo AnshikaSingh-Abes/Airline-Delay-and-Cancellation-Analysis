@@ -36,6 +36,7 @@ from src.data_validation import (
     classify_flight_status,
     extract_dep_hour,
     format_hhmm_series,
+    get_raw_zips,
     validate_chunk_invariants,
 )
 
@@ -148,16 +149,6 @@ MONTH_NAMES = {
 }
 
 
-def get_raw_zips() -> list[Path]:
-    zips = sorted(
-        RAW_DIR.glob("On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_*.zip"),
-        key=lambda p: int(p.stem.split("_")[-1]),
-    )
-    if len(zips) != 12:
-        raise FileNotFoundError(f"Expected 12 monthly 2024 ZIPs in {RAW_DIR}, found {len(zips)}")
-    return zips
-
-
 def build_dimensions(zip_files: list[Path], chunk_size: int = 350_000) -> dict:
     """
     Pass 1: Scan dimension columns across all 12 ZIPs to construct deterministic
@@ -211,6 +202,8 @@ def build_dimensions(zip_files: list[Path], chunk_size: int = 350_000) -> dict:
     ]
 
     # 2. DIM_AIRLINE (enriched with verified 2024 DOT carrier names)
+    if not AIRLINE_LOOKUP_PATH.exists():
+        raise FileNotFoundError(f"Missing verified 2024 airline lookup file: {AIRLINE_LOOKUP_PATH}")
     lookup_df = pd.read_csv(AIRLINE_LOOKUP_PATH)
     dim_airline = pd.DataFrame(
         sorted(airline_rows, key=lambda x: x[0]),
@@ -516,7 +509,9 @@ FACT_ARROW_SCHEMA = pa.schema(
 
 
 def run_cleaning_pipeline(chunk_size: int = 300_000) -> dict:
-    zip_files = get_raw_zips()
+    if chunk_size <= 0:
+        raise ValueError(f"chunk_size must be positive, got {chunk_size}")
+    zip_files = get_raw_zips(RAW_DIR, year=2024)
     dims = build_dimensions(zip_files, chunk_size=chunk_size)
 
     parquet_path = PROCESSED_DIR / "fact_flights.parquet"

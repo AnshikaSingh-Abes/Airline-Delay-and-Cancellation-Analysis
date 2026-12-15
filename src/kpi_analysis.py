@@ -111,6 +111,9 @@ def _agg_kpis(df: pd.DataFrame, group_cols: list[str]) -> pd.DataFrame:
 
 
 def run_kpi_analysis(min_route_flights: int = 300, min_airport_flights: int = 10_000) -> dict:
+    for fname in ["dim_date.csv", "dim_airline.csv", "dim_airport.csv", "dim_route.csv", "fact_flights.parquet"]:
+        if not (PROCESSED_DIR / fname).exists():
+            raise FileNotFoundError(f"Missing {PROCESSED_DIR / fname}; run src/data_cleaning.py first.")
     dim_date = pd.read_csv(PROCESSED_DIR / "dim_date.csv")
     dim_airline = pd.read_csv(PROCESSED_DIR / "dim_airline.csv")
     dim_airport = pd.read_csv(PROCESSED_DIR / "dim_airport.csv")

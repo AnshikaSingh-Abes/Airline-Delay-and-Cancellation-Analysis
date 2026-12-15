@@ -194,6 +194,19 @@ def main() -> None:
         help="Validate Parquet/CSV files and bind record payloads without connecting to Oracle",
     )
     args = parser.parse_args()
+    if args.batch_size <= 0:
+        raise ValueError(f"--batch-size must be positive, got {args.batch_size}")
+
+    required_files = [
+        PROCESSED_DIR / "dim_date.csv",
+        PROCESSED_DIR / "dim_airline.csv",
+        PROCESSED_DIR / "dim_airport.csv",
+        PROCESSED_DIR / "dim_route.csv",
+        PROCESSED_DIR / "fact_flights.parquet",
+    ]
+    missing = [str(p) for p in required_files if not p.exists()]
+    if missing:
+        raise FileNotFoundError(f"Missing processed Star Schema files (run src/data_cleaning.py): {missing}")
 
     if args.dry_run:
         load_dimensions(None, dry_run=True)

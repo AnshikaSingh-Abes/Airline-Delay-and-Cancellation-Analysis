@@ -132,6 +132,10 @@ def inspect_zip_csv(zip_path: Path) -> dict:
 
 def acquire_year(year: int, months: list[int], force: bool = False) -> dict:
     """Download and verify raw monthly BTS ZIP files for the requested months."""
+    if year < 1987:
+        raise ValueError(f"BTS Reporting Carrier data starts in 1987, got year={year}")
+    if not months or any(m < 1 or m > 12 for m in months):
+        raise ValueError(f"Months must be integers in 1..12, got {months}")
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     results = []
     for month in months:

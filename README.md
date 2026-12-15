@@ -79,11 +79,13 @@ Airline-Delay-and-Cancellation-Analysis/
 │   ├── kpi_definitions.md
 │   ├── methodology.md
 │   ├── technical_documentation.md
+│   ├── project_highlights.md      # Recruiter-ready technical & analytical highlights
+│   ├── final_audit_report.md      # Final portfolio-readiness audit & verification evidence
 │   ├── er_diagram.png
 │   ├── star_schema.png
-│   └── final_project_report.md  # Comprehensive 21-chapter final report
+│   └── final_project_report.md  # Comprehensive 22-section final report
 ├── demo/
-│   └── demo_script.md           # 5-7 minute portfolio walkthrough script
+│   └── demo_script.md           # 3-minute demo script, edge cases & 10 interview Q&As
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -91,10 +93,29 @@ Airline-Delay-and-Cancellation-Analysis/
 
 ---
 
-## 5. Star Schema & Data Model
+## 5. Architecture, Pipeline & Star Schema
+```text
+[Raw BTS 2024 ZIPs (338 MB / 3.05 GB CSV)]
+    │  (src/eda_profiling.py — 250k chunk stream)
+    ▼
+[EDA Profile & Charts] ──▶ reports/eda_profile_2024.json + reports/figures/eda_*.png
+    │  (src/data_cleaning.py + src/data_validation.py — 300k two-pass stream)
+    ▼
+[Cleaned Star Schema]  ──▶ data/processed/dim_*.csv + fact_flights.parquet (191.28 MB)
+    ├──▶ Oracle SQL Warehouse (sql/01..06_*.sql + src/database_loader.py)  [Pending live DB]
+    ├──▶ KPI & Benchmark Engine (src/kpi_analysis.py + tests/test_*.py)    [Verified]
+    └──▶ Power BI BI Layer (powerbi/dax_measures.md + checklist)           [Pending .pbix]
+```
+
 ![Star Schema](docs/star_schema.png)
 
 - **`FACT_FLIGHTS` (`7,079,061` rows):** Grain = 1 scheduled flight leg. Links to `DIM_DATE` (`366` rows), `DIM_AIRLINE` (`15` rows), `DIM_AIRPORT` (`348` rows, **role-playing** for Origin & Destination), and `DIM_ROUTE` (`6,805` directed airport pairs).
+
+### Key Documentation & Analytical Deliverables
+- **Recruiter Highlights & Audit:** [Project Highlights](docs/project_highlights.md) • [Final Audit Report](docs/final_audit_report.md) • [3-Min Demo & 10 Interview Q&As](demo/demo_script.md)
+- **Reports & Benchmarks:** [Final Project Report](docs/final_project_report.md) • [Business Insights](reports/business_insights.md) • [Data Quality Report](reports/data_quality_report.md) • [USDOT Benchmark Verification](reports/benchmark_verification.md)
+- **Engineering Specs:** [Problem Statement](docs/problem_statement.md) • [KPI Definitions](docs/kpi_definitions.md) • [Data Dictionary](docs/data_dictionary.md) • [Methodology](docs/methodology.md) • [Technical Docs](docs/technical_documentation.md) • [ER Diagram](docs/er_diagram.png)
+- **All 8 Charts (`reports/figures/`):** [Missingness & Cancels](reports/figures/eda_01_missingness_and_cancellations.png) • [Monthly Trends](reports/figures/eda_02_monthly_trends.png) • [Airline Comparison](reports/figures/eda_03_airline_comparison.png) • [Temporal Patterns](reports/figures/eda_04_temporal_patterns.png) • [Quantiles & Causes](reports/figures/eda_05_delay_quantiles_and_causes.png) • [Worst Routes](reports/figures/kpi_01_top5_worst_routes.png) • [Airport Performance](reports/figures/kpi_02_airport_performance.png) • [Delay Severity](reports/figures/kpi_03_delay_severity.png)
 
 ---
 

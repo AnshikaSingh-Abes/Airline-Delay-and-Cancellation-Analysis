@@ -46,13 +46,21 @@ Full audit results are documented in [reports/data_quality_report.md](../reports
 - **Structurally Meaningful Nulls:** `DepTime` is null on `92,659` unoperated cancelled legs (while `3,656` cancelled flights actually pushed back before cancellation). `ArrDelay` is null on `113,814` flights = `96,315` cancelled + `17,499` diverted. Delay causes (`CarrierDelay`, `WeatherDelay`, `NASDelay`, `SecurityDelay`, `LateAircraftDelay`) are populated exclusively for `1,449,964` flights with `ArrDelay >= 15`.
 - **Automated Enforcement:** `tests/test_data_quality.py` validates every chunk and all 8 edge cases.
 
-## 9. Database Design
-The analytical warehouse follows a 5-table **Star Schema** at a grain of **one scheduled flight leg (`FLIGHT_KEY`)**:
+## 9. Pipeline Architecture & Star Schema Design
+The platform uses a four-layer Medallion-style pipeline ([docs/methodology.md](methodology.md)):
+1. **Bronze (`data/raw/`):** Immutable monthly BTS ZIP archives + verified carrier lookup ([airline_lookup_2024.csv](../data/raw/airline_lookup_2024.csv)).
+2. **Silver (`data/processed/`):** Memory-safe chunked cleaning and validation producing `fact_flights.parquet` (`191.28 MB`) and 4 conformed dimension CSVs.
+3. **Gold (`sql/`):** Oracle Star Schema DDL, PK/FK/CHECK constraints, B-tree indexes, `python-oracledb` batch loader, and BI views.
+4. **Consumption & Verification (`src/kpi_analysis.py`, `tests/`, `powerbi/`):** Reconciled KPIs, automated `pytest` checks, DOT ATCR benchmark matching, and Power BI DAX/layout specs.
+
+The warehouse models a 5-table **Star Schema** at a grain of **one scheduled flight leg (`FLIGHT_KEY`)**—keeping join depth to one hop while supporting exact cancellation denominators, percentile severity buckets, and hourly delay propagation:
 - **`FACT_FLIGHTS` (`7,079,061` rows, `45` columns):** Surrogate PK `FLIGHT_KEY`, 5 foreign keys, timing, delay metrics, status/severity classifications, and BTS delay causes.
 - **`DIM_DATE` (`366` rows):** Surrogate `DATE_KEY` (`YYYYMMDD`), calendar hierarchy, `IS_WEEKEND`.
 - **`DIM_AIRLINE` (`15` rows):** Surrogate `AIRLINE_KEY`, `AIRLINE_CODE`, `DOT_AIRLINE_ID`, `AIRLINE_NAME`, `CARRIER_GROUP`.
-- **`DIM_AIRPORT` (`348` rows — Role-Playing):** Single conformed airport entity supporting both `ORIGIN_AIRPORT_KEY` and `DEST_AIRPORT_KEY`.
+- **`DIM_AIRPORT` (`348` rows — Role-Playing):** Single conformed airport entity supporting both `ORIGIN_AIRPORT_KEY` and `DEST_AIRPORT_KEY` (via SQL alias or Power BI `USERELATIONSHIP()`), avoiding duplicate airport tables.
 - **`DIM_ROUTE` (`6,805` rows):** Surrogate `ROUTE_KEY`, `ROUTE_CODE` (`ORIGIN-DEST`), `DISTANCE_MILES`, `DISTANCE_GROUP`.
+
+Portfolio summaries and audit evidence are also available in [docs/project_highlights.md](project_highlights.md) and [docs/final_audit_report.md](final_audit_report.md).
 
 ## 10. ER Diagram and Star Schema
 Both structural diagrams were generated programmatically from the verified schema (`src/generate_diagrams.py`):

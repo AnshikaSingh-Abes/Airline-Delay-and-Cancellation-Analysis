@@ -7,8 +7,21 @@ to enforce business-aware rules across all 8 special test cases.
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
+
+
+def get_raw_zips(raw_dir: Path, year: int = 2024) -> list[Path]:
+    """Return all 12 monthly raw BTS ZIP archives sorted numerically by month."""
+    if not raw_dir.exists():
+        raise FileNotFoundError(f"Raw data directory not found: {raw_dir}")
+    pattern = f"On_Time_Reporting_Carrier_On_Time_Performance_1987_present_{year}_*.zip"
+    zips = sorted(raw_dir.glob(pattern), key=lambda p: int(p.stem.split("_")[-1]))
+    if len(zips) != 12:
+        raise FileNotFoundError(f"Expected 12 monthly {year} ZIPs in {raw_dir}, found {len(zips)}")
+    return zips
 
 
 CANCELLATION_REASON_MAP: dict[str, str] = {

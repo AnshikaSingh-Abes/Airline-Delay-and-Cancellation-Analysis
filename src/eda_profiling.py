@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import math
+import sys
 import zipfile
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -22,6 +23,11 @@ import numpy as np
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.data_validation import get_raw_zips
+
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 PROFILE_JSON_PATH = REPORTS_DIR / "eda_profile_2024.json"
@@ -217,12 +223,9 @@ def is_valid_hhmm_series(s: pd.Series) -> pd.Series:
 
 
 def run_profiling(chunk_size: int = 250_000) -> dict:
-    zip_files = sorted(
-        RAW_DIR.glob("On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_*.zip"),
-        key=lambda p: int(p.stem.split("_")[-1]),
-    )
-    if len(zip_files) != 12:
-        raise FileNotFoundError(f"Expected 12 monthly 2024 ZIPs in {RAW_DIR}, found {len(zip_files)}")
+    if chunk_size <= 0:
+        raise ValueError(f"chunk_size must be positive, got {chunk_size}")
+    zip_files = get_raw_zips(RAW_DIR, year=2024)
 
     total_rows = 0
     all_columns: list[str] = []
@@ -362,7 +365,7 @@ def run_profiling(chunk_size: int = 250_000) -> dict:
                                 nk_dup_samples.append({
                                     "FlightDate": str(row["FlightDate"]),
                                     "Reporting_Airline": str(row["Reporting_Airline"]),
-                                    "Flight_Number": int(row["Flight_Number_Reporting_Airline"]),
+                                    "Flight_Number": int(row["Flight_Number_Reporting_Airline"]) if pd.notna(row["Flight_Number_Reporting_Airline"]) else None,
                                     "Origin": str(row["Origin"]),
                                     "Dest": str(row["Dest"]),
                                     "CRSDepTime": int(row["CRSDepTime"]) if pd.notna(row["CRSDepTime"]) else None,
@@ -467,7 +470,7 @@ def run_profiling(chunk_size: int = 250_000) -> dict:
                             top_extreme_arr_delays.append({
                                 "FlightDate": str(r["FlightDate"]),
                                 "Reporting_Airline": str(r["Reporting_Airline"]),
-                                "Flight_Number": int(r["Flight_Number_Reporting_Airline"]),
+                                "Flight_Number": int(r["Flight_Number_Reporting_Airline"]) if pd.notna(r["Flight_Number_Reporting_Airline"]) else None,
                                 "Origin": str(r["Origin"]),
                                 "Dest": str(r["Dest"]),
                                 "DepDelay": float(r["DepDelay"]) if pd.notna(r["DepDelay"]) else None,

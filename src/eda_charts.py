@@ -29,6 +29,10 @@ PALETTE_SLATE = "#5C6B73"
 
 
 def generate_eda_charts() -> list[Path]:
+    if not PROFILE_PATH.exists():
+        raise FileNotFoundError(f"Missing {PROFILE_PATH}; run src/eda_profiling.py first.")
+    if not AIRLINE_LOOKUP_PATH.exists():
+        raise FileNotFoundError(f"Missing {AIRLINE_LOOKUP_PATH}.")
     FIG_DIR.mkdir(parents=True, exist_ok=True)
     with open(PROFILE_PATH, "r", encoding="utf-8") as fh:
         prof = json.load(fh)
