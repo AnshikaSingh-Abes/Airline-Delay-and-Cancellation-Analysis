@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Large Raw & Processed Datasets (reproducibly generated via src/acquire_data.py & src/data_cleaning.py)
+data/raw/*.zip
+data/raw/*.zip.part
+data/raw/*.csv
+!data/raw/airline_lookup_2024.csv
+data/processed/*.csv
+data/processed/*.parquet
+
+# Power BI temp / cache
+powerbi/*.pbix~
+
+# Environment / Credentials / Logs / Temp
+.env
+*.ora
+wallet/
+sqlnet.log
+*.tmp
+*.bak
+
+# OS
+.DS_Store
+Thumbs.db

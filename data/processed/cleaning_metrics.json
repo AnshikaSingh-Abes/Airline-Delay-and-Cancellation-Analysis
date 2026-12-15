@@ -1,0 +1,27 @@
+{
+  "generated_utc": "2026-12-15T14:48:27.152637+00:00",
+  "raw_row_count": 7079061,
+  "cleaned_row_count": 7079061,
+  "exact_duplicates_removed": 0,
+  "invalid_dates_dropped": 0,
+  "dimension_counts": {
+    "dim_date": 366,
+    "dim_airline": 15,
+    "dim_airport": 348,
+    "dim_route": 6805
+  },
+  "fact_columns": 45,
+  "fact_parquet_size_bytes": 200568894,
+  "edge_case_counts": {
+    "completed_rows": 6965247,
+    "cancelled_rows": 96315,
+    "diverted_rows": 17499,
+    "negative_arr_delays": 4318552,
+    "negative_dep_delays": 4076900,
+    "overnight_sched_rows": 238818,
+    "overnight_actual_rows": 322041,
+    "clock_2400_rows": 4488,
+    "extreme_delay_rows": 110507,
+    "flagged_schedule_anomalies": 3
+  }
+}

@@ -1,0 +1,16 @@
+Code,DOT_ID,AirlineName,CarrierGroup,SourceNote
+9E,20363,Endeavor Air Inc.,Regional (Delta Connection),USDOT/BTS 2024 Part 234 Reporting Carrier
+AA,19805,American Airlines Inc.,Mainline,USDOT/BTS 2024 Part 234 Reporting Carrier
+AS,19930,Alaska Airlines Inc.,Mainline,USDOT/BTS 2024 Part 234 Reporting Carrier
+B6,20409,JetBlue Airways,Mainline / LCC,USDOT/BTS 2024 Part 234 Reporting Carrier
+DL,19790,Delta Air Lines Inc.,Mainline,USDOT/BTS 2024 Part 234 Reporting Carrier
+F9,20436,Frontier Airlines Inc.,ULCC,USDOT/BTS 2024 Part 234 Reporting Carrier
+G4,20368,Allegiant Air,ULCC,USDOT/BTS 2024 Part 234 Reporting Carrier
+HA,19690,Hawaiian Airlines Inc.,Mainline,USDOT/BTS 2024 Part 234 Reporting Carrier
+MQ,20398,Envoy Air,Regional (American Eagle),USDOT/BTS 2024 Part 234 Reporting Carrier (legacy code MQ)
+NK,20416,Spirit Air Lines,ULCC,USDOT/BTS 2024 Part 234 Reporting Carrier
+OH,20397,PSA Airlines Inc.,Regional (American Eagle),USDOT/BTS 2024 Part 234 Reporting Carrier (legacy code OH)
+OO,20304,SkyWest Airlines Inc.,Regional,USDOT/BTS 2024 Part 234 Reporting Carrier
+UA,19977,United Air Lines Inc.,Mainline,USDOT/BTS 2024 Part 234 Reporting Carrier
+WN,19393,Southwest Airlines Co.,Mainline / LCC,USDOT/BTS 2024 Part 234 Reporting Carrier
+YX,20452,Republic Airline,Regional,USDOT/BTS 2024 Part 234 Reporting Carrier

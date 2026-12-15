@@ -1,0 +1,45 @@
+{
+  "name": "Aviation Executive Theme",
+  "dataColors": [
+    "#1B365D",
+    "#008080",
+    "#D95F02",
+    "#C0392B",
+    "#4A7C59",
+    "#5C6B73",
+    "#E69F00",
+    "#3B82F6"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#1B365D",
+  "good": "#008080",
+  "neutral": "#D95F02",
+  "bad": "#C0392B",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13,
+            "fontColor": { "solid": { "color": "#1B365D" } }
+          }
+        ],
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 6
+          }
+        ]
+      }
+    }
+  }
+}
